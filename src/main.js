@@ -23,6 +23,29 @@ const store = {
 
 const rupiah = (n) => "Rp" + Number(n).toLocaleString("id-ID");
 const initial = (nama) => nama.trim().slice(0, 2).toUpperCase();
+
+function produkSvg(nama) {
+  const n = nama.toLowerCase();
+  if (n.includes("mi") || n.includes("mie") || n.includes("indomie")) {
+    return '<svg viewBox="0 0 64 64" fill="none"><ellipse cx="32" cy="40" rx="24" ry="12" fill="#F6C177"/><ellipse cx="32" cy="37" rx="22" ry="10" fill="#FFF3D6"/><path d="M14 36c4-9 32-9 36 0" fill="#F7A65B"/><path d="M22 31c4-5 16-5 20 0" stroke="#E2873C" stroke-width="2.5" stroke-linecap="round"/><path d="M25 26l10-9M32 27l10-8" stroke="#C97B3A" stroke-width="2.5" stroke-linecap="round"/><ellipse cx="32" cy="46" rx="18" ry="5" fill="#D9934E" opacity=".35"/></svg>';
+  }
+  if (n.includes("telur")) {
+    return '<svg viewBox="0 0 64 64" fill="none"><ellipse cx="24" cy="36" rx="14" ry="18" fill="#FFF6E6" stroke="#F0D9B5" stroke-width="2"/><ellipse cx="40" cy="38" rx="15" ry="19" fill="#FFEFD6" stroke="#EFCFA4" stroke-width="2"/><ellipse cx="40" cy="42" rx="9" ry="10" fill="#F5B971" opacity=".55"/><circle cx="36" cy="34" r="2" fill="#fff" opacity=".8"/></svg>';
+  }
+  if (n.includes("air")) {
+    return '<svg viewBox="0 0 64 64" fill="none"><rect x="23" y="12" width="18" height="7" rx="3" fill="#BBD7FF"/><path d="M25 19h14l2 31a4 4 0 0 1-4 4H27a4 4 0 0 1-4-4l2-31Z" fill="#E7F1FF" stroke="#9DC3F5" stroke-width="2"/><rect x="25" y="29" width="14" height="12" rx="2" fill="#7FB4F2" opacity=".7"/><path d="M30 33h4M32 31v4" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/></svg>';
+  }
+  if (n.includes("kopi") || n.includes("coffee")) {
+    return '<svg viewBox="0 0 64 64" fill="none"><rect x="16" y="20" width="26" height="30" rx="6" fill="#DDA56B"/><rect x="16" y="20" width="26" height="8" rx="4" fill="#B97B44"/><path d="M42 28h5a6 6 0 0 1 0 12h-5" stroke="#C08A55" stroke-width="4"/><path d="M24 14c0 3 3 3 3 6M32 13c0 3 3 3 3 6" stroke="#C08A55" stroke-width="2.4" stroke-linecap="round"/><ellipse cx="29" cy="36" rx="7" ry="7" fill="#FFF4E4" opacity=".55"/></svg>';
+  }
+  if (n.includes("minyak")) {
+    return '<svg viewBox="0 0 64 64" fill="none"><rect x="27" y="9" width="10" height="8" rx="2" fill="#F2C94C"/><path d="M24 17h16l3 30a5 5 0 0 1-5 5H26a5 5 0 0 1-5-5l3-30Z" fill="#FFE9A8" stroke="#E7C466" stroke-width="2"/><rect x="24" y="30" width="16" height="12" rx="2" fill="#F6C94C" opacity=".75"/><path d="M32 33v6M29 36h6" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/></svg>';
+  }
+  if (n.includes("gula")) {
+    return '<svg viewBox="0 0 64 64" fill="none"><path d="M18 24h28l-2 28a4 4 0 0 1-4 3.5H24a4 4 0 0 1-4-3.5L18 24Z" fill="#FFF8EC" stroke="#EAD8BC" stroke-width="2"/><rect x="15" y="18" width="34" height="8" rx="4" fill="#F3E3CB"/><circle cx="27" cy="38" r="2.2" fill="#E9D2AE"/><circle cx="35" cy="44" r="2.2" fill="#E9D2AE"/><circle cx="38" cy="34" r="2.2" fill="#E9D2AE"/><circle cx="29" cy="46" r="1.8" fill="#E9D2AE"/></svg>';
+  }
+  return '<svg viewBox="0 0 64 64" fill="none"><rect x="16" y="18" width="32" height="34" rx="8" fill="#E9EEFB"/><path d="M22 28h20M22 36h14" stroke="#A7B5D6" stroke-width="3" stroke-linecap="round"/></svg>';
+}
 const totalKeranjang = () => store.keranjang.reduce((a, c) => a + c.harga * c.qty, 0);
 const jumlahItem = () => store.keranjang.reduce((a, c) => a + c.qty, 0);
 
@@ -70,10 +93,15 @@ function renderJualan() {
     '<div class="grid">' +
     list.map((b) =>
       '<button class="card" data-add="' + b.id + '">' +
-        '<div class="icon">' + initial(b.nama) + '</div>' +
+        '<div class="thumb">' +
+          produkSvg(b.nama) +
+          (b.stok === 0 ? '<span class="badge">Habis</span>' : b.stok <= 10 ? '<span class="badge">Sisa ' + b.stok + '</span>' : '') +
+        '</div>' +
         '<div class="name">' + b.nama + '</div>' +
-        '<div class="price">' + rupiah(b.harga) + '</div>' +
-        (b.stok === 0 ? '<span class="badge">Habis</span>' : b.stok <= 10 ? '<span class="badge">Sisa ' + b.stok + '</span>' : '') +
+        '<div class="card-foot">' +
+          '<div class="price">' + rupiah(b.harga) + '</div>' +
+          '<span class="plus">+</span>' +
+        '</div>' +
       '</button>'
     ).join("") +
     '</div>';
@@ -180,7 +208,7 @@ function bukaBayar() {
       const hitung = () => {
         const v = Number(uang.value || 0);
         keb.textContent = v >= total ? "Kembalian: " + rupiah(v - total) : "Uang belum cukup";
-        keb.style.color = v >= total ? "var(--success)" : "var(--danger)";
+        keb.style.color = v >= total ? "var(--green)" : "var(--danger)";
       };
       uang.oninput = hitung;
       body.querySelectorAll("[data-nom]").forEach((c) => {
@@ -188,7 +216,7 @@ function bukaBayar() {
       });
     } else if (metode === "qris") {
       body.innerHTML =
-        '<div class="center"><div style="width:200px;height:200px;margin:0 auto;border:1px solid var(--border);border-radius:16px;display:grid;place-items:center;color:var(--muted);font-size:14px">QRIS Warung</div>' +
+        '<div class="center"><div style="width:210px;height:210px;margin:0 auto;background:var(--soft);border-radius:24px;display:grid;place-items:center;color:var(--muted);font-size:14px;font-weight:700">QRIS Warung</div>' +
         '<p class="subtitle mt-12">Tunjukkan QR ke pembeli, lalu tekan tombol.</p></div>';
     } else {
       body.innerHTML =
@@ -259,7 +287,9 @@ function renderBarang() {
     '<div class="list">' +
     list.map((b) =>
       '<div class="list-item"><div class="row">' +
-        '<div class="icon" style="width:40px;height:40px;border-radius:12px;background:var(--blue-50);color:var(--blue-600);display:grid;place-items:center;font-weight:800;font-size:14px">' + initial(b.nama) + '</div>' +
+        '<div style="width:48px;height:48px;border-radius:16px;background:var(--soft);display:grid;place-items:center;flex:none">' +
+          '<div style="width:34px;height:34px">' + produkSvg(b.nama) + '</div>' +
+        '</div>' +
         '<div class="meta"><span class="title">' + b.nama + '</span>' +
         '<span class="small">' + rupiah(b.harga) + ' - stok ' + b.stok + '</span></div>' +
       '</div><button class="chip" data-edit="' + b.id + '">Ubah</button></div>'
@@ -392,7 +422,7 @@ function renderKasbon() {
         '<span class="small">' + k.tanggal + ' - ' + (k.lunas ? "Lunas" : "Belum lunas") + '</span>' +
       '</div><div class="row"><span class="amount">' + rupiah(k.total) + '</span>' +
       (k.lunas
-        ? '<span class="badge" style="background:#EAFBF2;color:var(--success);padding:6px 10px;border-radius:999px;font-size:11px;font-weight:700">Lunas</span>'
+        ? '<span class="badge" style="background:var(--mint);color:var(--green);padding:6px 11px;border-radius:999px;font-size:11px;font-weight:700">Lunas</span>'
         : '<button class="chip active" data-lunas="' + k.id + '">Lunasi</button>') +
       '</div></div>'
     ).join("") +
@@ -446,7 +476,7 @@ function renderBarangMasuk() {
     '<button class="btn btn-ghost" style="width:auto;min-height:44px" id="back">Kembali</button></div>' +
     '<div class="subtitle mt-12">Total belanja stok: ' + rupiah(totalMasuk) + '</div>' +
     '<div class="form mt-16">' +
-      '<div class="field"><label>Pilih barang</label><select id="mBarang" style="min-height:48px;border-radius:14px;border:1px solid var(--border);padding:0 12px;width:100%;font-size:16px">' +
+      '<div class="field"><label>Pilih barang</label><select id="mBarang">' +
         store.barang.map((b) => '<option value="' + b.id + '">' + b.nama + '</option>').join("") +
       '</select></div>' +
       '<div class="field"><label>Jumlah</label><input id="mJumlah" type="number" placeholder="0" /></div>' +
@@ -506,9 +536,9 @@ function renderLaporan() {
       '<div class="summary-card"><div class="label">Perkiraan untung</div><div class="value">' + rupiah(perkiraan) + '</div></div>' +
     '</div>' +
     '<div class="subtitle">Grafik sederhana</div>' +
-    '<div style="display:flex;align-items:flex-end;gap:8px;height:120px;margin-top:12px;padding:12px;background:#fff;border-radius:16px;border:1px solid var(--border)">' +
+    '<div style="display:flex;align-items:flex-end;gap:8px;height:130px;margin-top:12px;padding:16px;background:var(--card);border-radius:22px;box-shadow:var(--shadow-sm)">' +
       [40, 65, 30, 80, 55, 90, 45].map((h) =>
-        '<div style="flex:1;height:' + h + '%;background:linear-gradient(180deg,var(--blue-500),var(--blue-600));border-radius:8px"></div>'
+        '<div style="flex:1;height:' + h + '%;background:' + (h > 60 ? 'var(--coral)' : 'var(--soft)') + ';border-radius:10px"></div>'
       ).join("") +
     '</div>';
 

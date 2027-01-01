@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>Syren â€” Catat Jualan Warung</title>
+  <title>Syren - Catat Jualan Warung</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles.css" />
@@ -12,8 +12,13 @@
   <div id="app" class="app">
     <header class="topbar">
       <div class="brand">
-        <img src="assets/syren.svg" alt="Syren" onerror="this.style.display='none'" />
-        <span>Syren</span>
+        <div class="brand-mark">
+          <img src="assets/syren.svg" alt="Syren" onerror="this.style.display='none'" />
+        </div>
+        <div class="brand-text">
+          <span class="brand-name">Syren</span>
+          <span class="brand-sub">Kasir Warung</span>
+        </div>
       </div>
       <span class="shift" id="shiftLabel">Shift Pagi</span>
     </header>
@@ -23,11 +28,26 @@
     <div id="cartBar" class="cart-bar" style="display:none"></div>
 
     <nav class="bottom-nav" id="bottomNav">
-      <button data-nav="jualan" class="active">Jualan</button>
-      <button data-nav="barang">Barang</button>
-      <button data-nav="catatan">Catatan</button>
-      <button data-nav="kasbon">Kasbon</button>
-      <button data-nav="lainnya">Lainnya</button>
+      <button data-nav="jualan" class="active">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.7 13.4a2 2 0 0 0 2 1.6h9.7a2 2 0 0 0 2-1.6L23 6H6"/></svg>
+        <span>Jualan</span>
+      </button>
+      <button data-nav="barang">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8a2 2 0 0 0-1-1.7l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.7l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.3 7 12 12 20.7 7"/><line x1="12" y1="22" x2="12" y2="12"/></svg>
+        <span>Barang</span>
+      </button>
+      <button data-nav="catatan">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="13" y2="17"/></svg>
+        <span>Catatan</span>
+      </button>
+      <button data-nav="kasbon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg>
+        <span>Kasbon</span>
+      </button>
+      <button data-nav="lainnya">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/><circle cx="5" cy="12" r="1"/></svg>
+        <span>Lainnya</span>
+      </button>
     </nav>
   </div>
 
